@@ -5,11 +5,26 @@ function getRandomNumber(max = 3) {
 
 //randomly GET computer choice: Rock, Paper, or Scissors
 function getComputerChoice() {
-    console.log("Hello World");
+    let computerNumber = getRandomNumber();
+    console.log(computerNumber);
+    switch (computerNumber) {
+        case 0:
+            console.log("rock");
+            break;
+        case 1:
+            console.log("paper");
+            break;
+        case 2:
+            console.log("scissors");
+                break;
+    
+        default:
+            break;
+    }
 }
 
 //GET user choice using prompt method
 
 //SET human and computer score values
 
-console.log(getRandomNumber());
+getComputerChoice();
