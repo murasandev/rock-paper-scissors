@@ -1,8 +1,4 @@
-let humanScore = 0;
-let computerScore = 0;
 
-let userNumber;
-let computerNumber;
 
 //GET 
 //  random number between 0-2 for computer choice
@@ -62,6 +58,9 @@ function getUserChoice(){
 //      = -1 or 2 human wins
 //      or equal, tie
 function compareChoices() {
+    let humanScore = 0;
+    let computerScore = 0;
+
     switch(computerNumber - userNumber) {
         //computer win conditions
         case 1:
@@ -84,13 +83,23 @@ function compareChoices() {
     }
 }
 
-function playRound(){
-    getUserChoice();
-    console.log(`User Number Choice: ${userNumber}`);
-    getRandomNumber();
-    setComputerChoice();
-    compareChoices();
+
+
+//Play game first to 5 wins
+function playGame() {
+    let userNumber;
+    let computerNumber;
+
+    function playRound(){
+        getUserChoice();
+        console.log(`User Number Choice: ${userNumber}`);
+        getRandomNumber();
+        setComputerChoice();
+        compareChoices();
+    }
+
+    playRound();
 }
 
 //SET human and computer score values
-playRound();
+playGame();
