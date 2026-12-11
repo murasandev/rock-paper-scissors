@@ -55,11 +55,34 @@ function getUserChoice(){
     }
 }
 
+//COMPARE
+//  human choice to computer choice
+//  if computer choice - human choice 
+//      = 1 or -2, computer wins
+//      = -1 or 2 human wins
+//      or equal, tie
+function compareChoices() {
+    switch(computerNumber - userNumber) {
+        case 1:
+        case -2:
+            console.log(`Computer Number: ${computerNumber} User Number ${userNumber}, computer wins`);
+            break;
+        case -1:
+        case 2:
+            console.log(`Computer Number: ${computerNumber} User Number ${userNumber}, user wins`);
+            break;
+        case 0:
+            console.log(`Computer Number: ${computerNumber} User Number ${userNumber}, tie`);
+            break;
+    }
+}
+
 function playRound(){
     getUserChoice();
     console.log(`User Number Choice: ${userNumber}`);
     getRandomNumber();
     setComputerChoice();
+    compareChoices();
 }
 
 //SET human and computer score values
