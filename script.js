@@ -63,14 +63,21 @@ function getUserChoice(){
 //      or equal, tie
 function compareChoices() {
     switch(computerNumber - userNumber) {
+        //computer win conditions
         case 1:
         case -2:
+            ++computerScore;
             console.log(`Computer Number: ${computerNumber} User Number ${userNumber}, computer wins`);
+            console.log(`human score ${humanScore} computer score ${computerScore}`);
             break;
+        //user win conditions
         case -1:
         case 2:
+            ++humanScore;
             console.log(`Computer Number: ${computerNumber} User Number ${userNumber}, user wins`);
+            console.log(`human score ${humanScore} computer score ${computerScore}`);
             break;
+        //tie condition
         case 0:
             console.log(`Computer Number: ${computerNumber} User Number ${userNumber}, tie`);
             break;
