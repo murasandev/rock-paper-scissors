@@ -1,12 +1,18 @@
-//GET random number between 0-2
+let humanScore = 0;
+let computerScore = 0;
+
+let userNumber;
+let computerNumber;
+
+//GET 
+//  random number between 0-2 for computer choice
 function getRandomNumber(max = 3) {
-    return Math.floor(Math.random() * max);
+    return computerNumber = Math.floor(Math.random() * max);
 }
 
-//randomly GET computer choice: Rock, Paper, or Scissors
-function getComputerChoice() {
-    let computerNumber = getRandomNumber();
-    console.log(computerNumber);
+//SET
+//  computer choice: Rock, Paper, or Scissors
+function setComputerChoice() {
     switch (computerNumber) {
         case 0:
             console.log("rock");
@@ -16,15 +22,45 @@ function getComputerChoice() {
             break;
         case 2:
             console.log("scissors");
-                break;
-    
-        default:
             break;
     }
 }
 
-//GET user choice using prompt method
+//GET 
+//  user choice using prompt method
+//SET
+//  user choice to lowercase
+//ASSIGN
+//  number value to user choice
+function getUserChoice(){
+    let userChoice = prompt("Rock, Paper, or Scissors?");
+    userChoice = userChoice.toLowerCase();
+    
+    switch(userChoice) {
+        case "rock":
+            console.log("you chose rock");
+            userNumber = 0;
+            break;
+        case "paper":
+            console.log("you chose paper");
+            userNumber = 1;
+            break;
+        case "scissors":
+            console.log("you chose scissors");
+            userNumber = 2;
+            break;
+        default:
+            console.log("invalid input");
+            break;
+    }
+}
+
+function playRound(){
+    getUserChoice();
+    console.log(`User Number Choice: ${userNumber}`);
+    getRandomNumber();
+    setComputerChoice();
+}
 
 //SET human and computer score values
-
-getComputerChoice();
+playRound();
